@@ -47,8 +47,15 @@ const VARIANTS = [
       });
       const page = await ctx.newPage();
       try {
-        await page.goto(p.url, { waitUntil: "networkidle", timeout: 45000 }).catch(() => page.waitForLoadState("load"));
+        const res = await page.goto(p.url, { waitUntil: "networkidle", timeout: 45000 }).catch(() => null);
+        if (!res) await page.waitForLoadState("load");
+        // Never replace a good thumbnail with an error or "paused" page: keep the old file instead.
+        if (res && res.status() >= 400) throw new Error(`HTTP ${res.status()}, keeping the previous screenshot`);
         await page.waitForTimeout(3500); // intro animations, fonts, hero video poster
+        const text = await page.evaluate(() => document.body.innerText.slice(0, 2000));
+        if (/temporarily paused|DEPLOYMENT_PAUSED|Internal Server Error|Application error|This page could not be found/i.test(text)) {
+          throw new Error("error page detected, keeping the previous screenshot");
+        }
         await page.evaluate(() => window.scrollTo(0, 0));
         const png = await page.screenshot({ type: "png" });
         await sharp(png).resize({ width: v.width }).webp({ quality: 74, effort: 6 }).toFile(path.join(outDir, `${p.key}${v.suffix}.webp`));
