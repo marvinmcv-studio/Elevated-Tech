@@ -11,18 +11,18 @@ import { Process } from "@/components/sections/Process";
 import { ProjectCard } from "@/components/portfolio/Portfolio";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { LeadButton } from "@/components/ui/LeadButton";
-import { WhatsAppLink } from "@/components/ui/WhatsAppLink";
 import { SectionHeader, Eyebrow } from "@/components/ui/SectionHeader";
 import { SplitText } from "@/components/ui/SplitText";
-import { ArrowRight, ArrowUpRight, Check, ServiceIcon, WhatsApp } from "@/components/ui/Icons";
+import { ArrowRight, ArrowUpRight, Check, ServiceIcon } from "@/components/ui/Icons";
 import { buttonClasses, cn, serviceTint } from "@/lib/ui";
 import Link from "next/link";
 import { ServiceFilm } from "@/components/films/ServiceFilm";
 import { LeadMagnetTrigger } from "@/features/lead-funnel/LeadMagnetTrigger";
-import { FeatureGrid } from "@/components/sections/FeatureGrid";
 import { FaqSection } from "@/components/sections/Faq";
 import { CtaBand } from "@/components/sections/CtaBand";
 import { VideoSection } from "@/components/sections/VideoSection";
+import { OfferStack } from "@/components/sections/OfferStack";
+import { offers, offerUi } from "@/content/offers";
 
 export const dynamicParams = false;
 
@@ -99,15 +99,18 @@ export default async function ServicePage({ params }: { params: Promise<{ locale
               </p>
               <div data-reveal className="mt-9 flex flex-wrap items-center gap-3">
                 <LeadButton location={`service-${service.key}-hero`} need={need} size="lg">
-                  {c.hero.primary}
+                  {offers[service.key][locale].cta}
                 </LeadButton>
-                <WhatsAppLink location={`service-${service.key}-hero`} message={waMessage} className={buttonClasses("ghost", "lg")}>
-                  <WhatsApp className="size-5 text-[#25D366]" />
-                  {ui.whatsapp}
-                </WhatsAppLink>
+                <a href="#oferta" className={buttonClasses("ghost", "lg")}>
+                  {offerUi[locale].seeOffer}
+                </a>
               </div>
+              <p data-reveal className="mt-5 flex items-center gap-2 text-[15px] font-medium text-brand-ink">
+                <Check className="size-4 shrink-0" />
+                {offerUi[locale].zeroRisk}
+              </p>
               <div data-reveal>
-                <LeadMagnetTrigger locale={locale} location={`service-${service.key}-hero`} variant="inline" className="mt-6" />
+                <LeadMagnetTrigger locale={locale} location={`service-${service.key}-hero`} variant="inline" className="mt-4" />
               </div>
             </div>
 
@@ -134,19 +137,27 @@ export default async function ServicePage({ params }: { params: Promise<{ locale
           </div>
         </section>
 
-        {/* ───────────── Narrated explainer (videos/make.py) ───────────── */}
-        <VideoSection locale={locale} video={service.key} />
-
-        {/* ───────────── Film: the procedure, shown in our live products ───────────── */}
-        <section id="como-funciona" className="on-dark relative overflow-hidden bg-night py-20 text-white sm:py-28">
-          <div aria-hidden="true" className="absolute inset-0 bg-grid-dark [mask-image:radial-gradient(ellipse_70%_60%_at_50%_0%,black,transparent_80%)]" />
-          <div className="container-x relative">
-            <SectionHeader dark eyebrow={ui.filmEyebrow} title={ui.filmTitle} body={ui.filmBody} />
-            <div data-reveal className="mx-auto mt-12 max-w-5xl">
-              <ServiceFilm kind={service.key} locale={locale} labels={{ play: t.film.play, pause: t.film.pause, chapters: t.film.chapters }} />
+        {/* ───────────── Case studies: our live projects ───────────── */}
+        {cases.length > 0 && (
+          <section id="casos" className="relative bg-mist py-24 sm:py-32">
+            <div className="container-x">
+              <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
+                <SectionHeader eyebrow={p.serviceCases.eyebrow} title={p.serviceCases.title} body={p.serviceCases.body} />
+                <div data-reveal className="shrink-0 lg:pb-2">
+                  <Link href={`${home}/proyectos`} className={cn(buttonClasses("ghost", "lg"), "group/btn bg-white")}>
+                    {p.serviceCases.allProjects}
+                    <ArrowRight className="transition-transform duration-300 group-hover/btn:translate-x-0.5" />
+                  </Link>
+                </div>
+              </div>
+              <ul className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+                {cases.slice(0, 6).map((pr, i) => (
+                  <ProjectCard key={pr.key} reveal project={pr} locale={locale} copy={t.projects} index={i} caseLabel={p.serviceCases.viewCase} />
+                ))}
+              </ul>
             </div>
-          </div>
-        </section>
+          </section>
+        )}
 
         {/* ───────────── The cost of waiting ───────────── */}
         <section className="relative isolate overflow-hidden bg-mist py-24 sm:py-28">
@@ -190,15 +201,8 @@ export default async function ServicePage({ params }: { params: Promise<{ locale
           </div>
         </section>
 
-        {/* ───────────── What we do ───────────── */}
-        <section className="relative isolate overflow-hidden bg-white py-24 sm:py-32">
-          <div aria-hidden="true" className="absolute -right-40 top-10 -z-10 size-[36rem] rounded-full bg-brand/12 blur-[120px]" />
-          <div aria-hidden="true" className="absolute -left-40 bottom-0 -z-10 size-[30rem] rounded-full bg-[rgb(124_156_255/0.12)] blur-[110px]" />
-          <div className="container-x">
-            <SectionHeader eyebrow={c.hero.eyebrow} title={c.offer.title} body={c.offer.body} />
-            <FeatureGrid items={c.offer.items} className="mt-14" />
-          </div>
-        </section>
+        {/* ───────────── The offer ───────────── */}
+        <OfferStack service={service} locale={locale} need={need} waMessage={waMessage} whatsappLabel={ui.whatsapp} />
 
         {/* ───────────── Before / after ───────────── */}
         <section data-inview className="fx-zone on-dark grain relative isolate overflow-hidden bg-night py-24 text-white sm:py-32">
@@ -246,27 +250,19 @@ export default async function ServicePage({ params }: { params: Promise<{ locale
           </div>
         </section>
 
-        {/* ───────────── Case studies: our live projects ───────────── */}
-        {cases.length > 0 && (
-          <section id="casos" className="relative bg-mist py-24 sm:py-32">
-            <div className="container-x">
-              <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
-                <SectionHeader eyebrow={p.serviceCases.eyebrow} title={p.serviceCases.title} body={p.serviceCases.body} />
-                <div data-reveal className="shrink-0 lg:pb-2">
-                  <Link href={`${home}/proyectos`} className={cn(buttonClasses("ghost", "lg"), "group/btn bg-white")}>
-                    {p.serviceCases.allProjects}
-                    <ArrowRight className="transition-transform duration-300 group-hover/btn:translate-x-0.5" />
-                  </Link>
-                </div>
-              </div>
-              <ul className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-                {cases.slice(0, 6).map((pr, i) => (
-                  <ProjectCard key={pr.key} reveal project={pr} locale={locale} copy={t.projects} index={i} caseLabel={p.serviceCases.viewCase} />
-                ))}
-              </ul>
+        {/* ───────────── Narrated explainer (videos/make.py) ───────────── */}
+        <VideoSection locale={locale} video={service.key} />
+
+        {/* ───────────── Film: the procedure, shown in our live products ───────────── */}
+        <section id="como-funciona" className="on-dark relative overflow-hidden bg-night py-20 text-white sm:py-28">
+          <div aria-hidden="true" className="absolute inset-0 bg-grid-dark [mask-image:radial-gradient(ellipse_70%_60%_at_50%_0%,black,transparent_80%)]" />
+          <div className="container-x relative">
+            <SectionHeader dark eyebrow={ui.filmEyebrow} title={ui.filmTitle} body={ui.filmBody} />
+            <div data-reveal className="mx-auto mt-12 max-w-5xl">
+              <ServiceFilm kind={service.key} locale={locale} labels={{ play: t.film.play, pause: t.film.pause, chapters: t.film.chapters }} />
             </div>
-          </section>
-        )}
+          </div>
+        </section>
 
         {/* ───────────── Process ───────────── */}
         <Process copy={{ ...t.process, eyebrow: ui.processTitle }} />
@@ -279,7 +275,7 @@ export default async function ServicePage({ params }: { params: Promise<{ locale
           locale={locale}
           title={c.cta.title}
           body={c.cta.body}
-          primary={c.hero.primary}
+          primary={offers[service.key][locale].cta}
           location={`service-${service.key}-cta`}
           need={need}
           waMessage={waMessage}

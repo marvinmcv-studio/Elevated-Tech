@@ -20,7 +20,8 @@
   --color-night: #07100b;
   --color-todo: #f5b400;
 
-  --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-body), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-display), var(--font-body), ui-sans-serif, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, monospace;
 
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
@@ -45,7 +46,11 @@ html {
 body {
   background: var(--color-paper);
   color: var(--color-ink);
-  font-feature-settings: "ss01", "cv11";
+}
+/* Headlines speak in the display face; optical sizing keeps big type tight and small type open. */
+h1, h2, h3, .font-display {
+  font-family: var(--font-display);
+  font-optical-sizing: auto;
 }
 ::selection {
   background: var(--color-brand);
@@ -597,4 +602,40 @@ details.faq[open] .faq-num { color: var(--color-brand-ink); }
 }
 @media (prefers-reduced-motion: reduce) {
   .orbit, .orbit-chip, .fx-drift, .fx-drift-rev, .fx-float { animation: none !important; }
+}
+
+/* ───────────────────────── Project thumbnails ─────────────────────────
+   The long screenshot scrolls through the live site while the card is on screen (LiveZone sets
+   data-live), and the floating phone bobs gently. Both stop with reduced motion. */
+@keyframes thumb-scroll {
+  0%, 12% { transform: translate3d(0, 0, 0); }
+  88%, 100% { transform: translate3d(0, calc(-100% + 100cqh), 0); }
+}
+@keyframes thumb-pan {
+  from { transform: scale(1.02) translate3d(0, 0, 0); }
+  to { transform: scale(1.14) translate3d(-2.5%, -3%, 0); }
+}
+@keyframes thumb-float {
+  from { translate: 0 0; }
+  to { translate: 0 -8px; }
+}
+.thumb-scroll {
+  animation: thumb-scroll 16s cubic-bezier(0.65, 0, 0.35, 1) infinite alternate;
+  animation-play-state: paused;
+  will-change: transform;
+}
+.thumb-pan {
+  transform-origin: 30% 20%;
+  animation: thumb-pan 14s cubic-bezier(0.45, 0, 0.55, 1) infinite alternate;
+  animation-play-state: paused;
+}
+.thumb-float {
+  animation: thumb-float 3.2s ease-in-out infinite alternate;
+  animation-play-state: paused;
+}
+.thumb[data-live] .thumb-scroll,
+.thumb[data-live] .thumb-pan,
+.thumb[data-live] .thumb-float { animation-play-state: running; }
+@media (prefers-reduced-motion: reduce) {
+  .thumb-scroll, .thumb-pan, .thumb-float { animation: none; }
 }

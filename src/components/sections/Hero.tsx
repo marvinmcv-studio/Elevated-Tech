@@ -16,7 +16,7 @@ const DURATION = 7500;
 /** Which lead-form "need" each slide's CTA pre-selects (index into contact.form.needs). */
 const NEED_FOR_SLIDE: Array<number | undefined> = [undefined, 1, 0, 4, 5];
 
-export function Hero({ copy, needs, locale }: { copy: Dictionary["hero"]; needs: string[]; locale: Locale }) {
+export function Hero({ copy, needs, locale, proof }: { copy: Dictionary["hero"]; needs: string[]; locale: Locale; proof: string[] }) {
   const slides = copy.slides;
   const [active, setActive] = useState(0);
   const [playing, setPlaying] = useState(true);
@@ -116,7 +116,7 @@ export function Hero({ copy, needs, locale }: { copy: Dictionary["hero"]; needs:
                   </span>
                   {s.eyebrow}
                 </p>
-                <Heading className="mt-6 max-w-[17ch] text-[clamp(2.6rem,min(6.2vw,9.5svh),5.25rem)] font-semibold leading-[0.96] tracking-[-0.045em] text-ink" aria-label={s.title}>
+                <Heading className="mt-6 max-w-[16ch] text-[clamp(2.7rem,min(6.4vw,9.8svh),5.6rem)] font-extrabold leading-[0.92] tracking-[-0.05em] text-ink" aria-label={s.title}>
                   {words.map((w, wi) => (
                     <span key={wi} aria-hidden="true">
                       <span className="hw">
@@ -147,9 +147,10 @@ export function Hero({ copy, needs, locale }: { copy: Dictionary["hero"]; needs:
                     {funnelCopy[locale].trigger.heroLink} →
                   </LeadMagnetTrigger>
                 </p>
-                <ul data-stagger style={{ "--i": 6 } as React.CSSProperties} className="mt-6 flex flex-wrap gap-2 [@media(max-height:760px)]:hidden" aria-label={s.eyebrow}>
-                  {s.chips.map((c) => (
-                    <li key={c} className="rounded-full bg-mist px-3 py-1.5 font-mono text-[11.5px] uppercase tracking-wider text-ink-soft">
+                <ul data-stagger style={{ "--i": 6 } as React.CSSProperties} className="mt-6 flex flex-wrap gap-x-5 gap-y-2 [@media(max-height:760px)]:hidden">
+                  {proof.map((c) => (
+                    <li key={c} className="flex items-center gap-1.5 text-[15px] font-medium text-ink">
+                      <svg viewBox="0 0 24 24" aria-hidden="true" className="size-4 shrink-0 text-brand-ink" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>
                       {c}
                     </li>
                   ))}

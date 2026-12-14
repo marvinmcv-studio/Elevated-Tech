@@ -8,8 +8,7 @@ import { isLocale } from "@/lib/i18n";
 import { buttonClasses, cn } from "@/lib/ui";
 import { StructuredData } from "@/components/StructuredData";
 import { Hero } from "@/components/sections/Hero";
-import { Stats } from "@/components/sections/Stats";
-import { Marquee } from "@/components/sections/Marquee";
+import { offerUi } from "@/content/offers";
 import { Services } from "@/components/sections/Services";
 import { Process } from "@/components/sections/Process";
 import { Testimonials } from "@/components/sections/Testimonials";
@@ -21,8 +20,18 @@ import { ProjectThumb } from "@/components/portfolio/ProjectThumb";
 import { ArrowRight, ArrowUpRight } from "@/components/ui/Icons";
 import { LeadMagnetTrigger } from "@/features/lead-funnel/LeadMagnetTrigger";
 
-/** Strongest cases first: one per industry. */
-const FEATURED = ["restobar-os", "sccs-student-os", "haras-la-alhambra", "don-corte-fino", "spc", "firu-walk"];
+/** The nine strongest, most colourful live projects, mixed across industries. */
+const FEATURED = [
+  "pollos-campeon",
+  "caudilla",
+  "bolivia-fitness",
+  "restobar-os",
+  "macororo",
+  "sccs-student-os",
+  "sarumadi",
+  "tinto",
+  "fuerzaflow",
+];
 
 export default async function Home({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
@@ -35,15 +44,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
 
   return (
     <>
-      <Hero copy={t.hero} needs={needs} locale={locale} />
-      <Stats stats={t.stats} />
-      <Marquee items={t.marquee} />
-      <VideoSection locale={locale} video="promo" />
-
-      {/* Lead magnet: value first for visitors not ready to book a call */}
-      <LeadMagnetTrigger locale={locale} location="home-band" />
-
-      <Services copy={t.services} locale={locale} cta={{ label: p.home.servicesCta, href: `${home}/servicios` }} />
+      <Hero copy={t.hero} needs={needs} locale={locale} proof={offerUi[locale].proof(projects.length)} />
 
       {/* Featured work → /proyectos */}
       <section id="proyectos" className="relative bg-mist py-24 sm:py-32">
@@ -64,6 +65,18 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
           </ul>
         </div>
       </section>
+
+      {/* The offers: every service as a closed offer → /servicios/[slug]#oferta */}
+      <Services
+        copy={{ ...t.services, title: offerUi[locale].homeTitle, body: offerUi[locale].homeBody }}
+        locale={locale}
+        cta={{ label: p.home.servicesCta, href: `${home}/servicios` }}
+      />
+
+      {/* Urgency: what waiting costs, in their own numbers */}
+      <LeadMagnetTrigger locale={locale} location="home-band" />
+
+      <VideoSection locale={locale} video="promo" />
 
       {/* Industries → /colegios, /restaurantes */}
       <section className="relative bg-white py-24 sm:py-32">

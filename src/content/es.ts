@@ -204,7 +204,7 @@ export const es = {
     eyebrow: "Preguntas frecuentes",
     title: "Todo claro desde el principio.",
     items: [
-      { q: "¿Cuánto cuesta?", a: "Cada proyecto es a medida, así que no manejamos precios fijos. Después de una llamada corta por WhatsApp te damos una cotización gratis y sin compromiso." },
+      { q: "¿Cuánto cuesta?", a: "Te damos tu precio exacto en 24 h, después de una llamada de 15 minutos por WhatsApp. Y lo más importante: no pagas hasta ver el diseño. Si no te convence, no pagas nada." },
       { q: "¿Cuánto tiempo tarda?", a: "Normalmente entre dos y seis semanas, según el tamaño del proyecto. En la llamada de descubrimiento te damos un plazo claro." },
       { q: "¿De quién es el código y el diseño?", a: "Tuyo. Una vez hecho el pago final, el código y el diseño son 100% de tu propiedad." },
       { q: "¿Cómo pago?", a: "En efectivo o por QR, lo coordinamos por WhatsApp con nuestro equipo de atención. El pago se divide en dos: 50% para empezar el desarrollo después de que apruebes el diseño, y 50% en el lanzamiento." },
@@ -214,8 +214,8 @@ export const es = {
   },
   contact: {
     eyebrow: "Empecemos",
-    title: "¿Listo para elevar tu negocio?",
-    body: "Cuéntanos qué necesitas. Al enviar, se abre WhatsApp con tu mensaje listo y te respondemos personalmente.",
+    title: "Cada semana que esperas, otro se queda con tus clientes.",
+    body: "Cuéntanos qué necesitas. En 24 h tienes tu precio exacto, y ves el diseño antes de pagar. Si no te convence, no pagas nada. Al enviar, se abre WhatsApp con tu mensaje listo.",
     direct: "¿Prefieres escribir directo?",
     form: {
       title: "Cotiza gratis tu proyecto",

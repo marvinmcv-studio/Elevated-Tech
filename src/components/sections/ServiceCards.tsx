@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import type { Locale } from "@/lib/i18n";
+import { offers, offerUi } from "@/content/offers";
 import { services, serviceUi } from "@/content/services";
 import { ArrowUpRight, ServiceIcon } from "@/components/ui/Icons";
 import { cn, serviceTint } from "@/lib/ui";
@@ -93,7 +94,7 @@ export function ServiceCards({ locale, proof = {} }: { locale: Locale; proof?: R
         return (
           <li key={s.key} className={cn("svc-card", big && "sm:col-span-2")} style={{ "--i": i, "--tint": TINT[s.key] } as React.CSSProperties}>
             <a
-              href={`/${locale}/servicios/${s.slug}#como-funciona`}
+              href={`/${locale}/servicios/${s.slug}#oferta`}
               className="svc-inner group relative flex h-full flex-col overflow-hidden rounded-[1.75rem] bg-[#0b140f] outline-none ring-1 ring-inset ring-white/10"
             >
               <span aria-hidden="true" className="svc-border" />
@@ -102,9 +103,6 @@ export function ServiceCards({ locale, proof = {} }: { locale: Locale; proof?: R
               {/* animated scene */}
               <div className={cn("svc-stage relative overflow-hidden border-b border-white/[0.06]", big ? "h-64" : "h-56")}>
                 <ServiceVisual kind={s.key} locale={locale} />
-                <span aria-hidden="true" className="absolute left-4 top-4 rounded-full border border-white/10 bg-black/30 px-2 py-0.5 font-mono text-[10px] text-white/55 backdrop-blur">
-                  {String(i + 1).padStart(2, "0")}
-                </span>
               </div>
 
               <div className="relative flex flex-1 flex-col p-6 sm:p-7">
@@ -113,7 +111,10 @@ export function ServiceCards({ locale, proof = {} }: { locale: Locale; proof?: R
                     <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-white/[0.06] text-brand ring-1 ring-inset ring-white/10 transition-all duration-500 [transition-timing-function:var(--ease-out-expo)] group-hover:-rotate-6 group-hover:bg-brand group-hover:text-ink group-hover:shadow-[0_12px_30px_-10px_rgb(25_227_107/0.8)]">
                       <ServiceIcon name={s.key} />
                     </span>
-                    <h3 className="text-lg font-semibold leading-tight tracking-tight text-white sm:text-xl">{c.title}</h3>
+                    <div>
+                      <p className="text-[13px] font-medium text-white/55">{c.title}</p>
+                      <h3 className="mt-0.5 text-xl font-bold leading-tight tracking-tight text-white sm:text-2xl">{offers[s.key][locale].name}</h3>
+                    </div>
                   </div>
                   <span className="grid size-9 shrink-0 place-items-center rounded-full border border-white/15 text-white/70 transition-all duration-500 [transition-timing-function:var(--ease-out-expo)] group-hover:rotate-45 group-hover:border-brand group-hover:bg-brand group-hover:text-ink">
                     <ArrowUpRight className="size-4" />
@@ -143,9 +144,9 @@ export function ServiceCards({ locale, proof = {} }: { locale: Locale; proof?: R
                 <div className="mt-auto flex flex-wrap items-center justify-between gap-x-3 gap-y-3 pt-6">
                   <span className="whitespace-nowrap rounded-full bg-brand/10 px-3 py-1 text-[13px] font-medium text-brand ring-1 ring-inset ring-brand/25">{c.outcome}</span>
                   <span className="relative shrink-0 overflow-hidden whitespace-nowrap text-sm font-medium text-white/80">
-                    <span className="block transition-transform duration-500 [transition-timing-function:var(--ease-out-expo)] group-hover:-translate-y-full">▶ {ui.watch}</span>
+                    <span className="block transition-transform duration-500 [transition-timing-function:var(--ease-out-expo)] group-hover:-translate-y-full">{offerUi[locale].seeOffer} →</span>
                     <span aria-hidden="true" className="absolute inset-0 block translate-y-full text-brand transition-transform duration-500 [transition-timing-function:var(--ease-out-expo)] group-hover:translate-y-0">
-                      ▶ {ui.watch}
+                      {offerUi[locale].seeOffer} →
                     </span>
                   </span>
                 </div>

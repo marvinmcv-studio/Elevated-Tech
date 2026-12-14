@@ -203,7 +203,7 @@ export const en: Dictionary = {
     eyebrow: "FAQ",
     title: "Everything clear from day one.",
     items: [
-      { q: "How much does it cost?", a: "Every project is custom, so we don't do fixed prices. After a short discovery call on WhatsApp, we send you a free quote with no strings attached." },
+      { q: "How much does it cost?", a: "You get your exact price within 24 h, after a 15-minute WhatsApp call. And the part that matters: you don't pay until you've seen the design. If you don't like it, you pay nothing." },
       { q: "How long does it take?", a: "Usually two to six weeks, depending on the size of the project. We give you a clear timeline on the discovery call." },
       { q: "Who owns the code and design?", a: "You do. Once the final payment is made, the code and design are 100% yours." },
       { q: "How do I pay?", a: "Cash or QR (the most popular option in Bolivia), arranged on WhatsApp with our customer service team. Payment is split in two: 50% to start the full build after you approve the design, and 50% at launch." },
@@ -213,8 +213,8 @@ export const en: Dictionary = {
   },
   contact: {
     eyebrow: "Let's start",
-    title: "Ready to elevate your business?",
-    body: "Tell us what you need. When you submit, WhatsApp opens with your message ready to send and we reply personally.",
+    title: "Every week you wait, someone else gets your customers.",
+    body: "Tell us what you need. Within 24 h you have your exact price, and you see the design before paying. If you don't like it, you pay nothing. When you submit, WhatsApp opens with your message ready.",
     direct: "Rather message us directly?",
     form: {
       title: "Get your free quote",
