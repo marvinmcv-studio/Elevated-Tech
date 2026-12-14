@@ -14,3 +14,8 @@ films/out/
 # Playwright
 /test-results/
 /playwright-report/
+
+# Cloudflare
+.open-next
+.wrangler
+.dev.vars
