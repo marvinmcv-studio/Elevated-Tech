@@ -120,7 +120,7 @@ export default function Home() {
       </section>
 
       {/* 5. Work tabs */}
-      <section id="work" className="section scroll-mt-16" aria-labelledby="work-title">
+      <section id="work" className="cv section scroll-mt-16" aria-labelledby="work-title">
         <div className="wrap">
           <Kicker>Selected work · pick what you need</Kicker>
           <Title id="work-title" text="Proof," em="not promises." className="h2 mt-5" />
@@ -151,7 +151,7 @@ export default function Home() {
       </section>
 
       {/* 6. Services list */}
-      <section className="section bg-ink-2" aria-labelledby="svc-title">
+      <section className="cv section bg-ink-2" aria-labelledby="svc-title">
         <div className="wrap">
           <Kicker>What we build</Kicker>
           <Title id="svc-title" text="Five ways to" em="make more money." className="h2 mt-5" />
@@ -180,7 +180,7 @@ export default function Home() {
       </section>
 
       {/* 7. The AI part */}
-      <section className="section" aria-labelledby="ai-title">
+      <section className="cv section" aria-labelledby="ai-title">
         <div className="wrap grid items-center gap-14 lg:grid-cols-2">
           <div>
             <Kicker color="var(--color-green)">The AI part</Kicker>
@@ -214,7 +214,7 @@ export default function Home() {
       </section>
 
       {/* 8. Process */}
-      <section className="section bg-ink-2" aria-labelledby="process-title">
+      <section className="cv section bg-ink-2" aria-labelledby="process-title">
         <div className="wrap">
           <Kicker>How it works</Kicker>
           <Title id="process-title" text="From first call" em="to launch day." className="h2 mt-5" />
@@ -225,7 +225,7 @@ export default function Home() {
       </section>
 
       {/* 9. Offer */}
-      <section className="section" aria-labelledby="offer-title">
+      <section className="cv section" aria-labelledby="offer-title">
         <div className="wrap">
           <Kicker color="var(--color-green)">The risk is on us</Kicker>
           <Title id="offer-title" text="If it doesn't work," em="we fix it free." className="h2 mt-5" />
@@ -255,7 +255,7 @@ export default function Home() {
       </section>
 
       {/* 10. Project wall */}
-      <section className="section-sm overflow-hidden" aria-labelledby="wall-title">
+      <section className="cv section-sm overflow-hidden" aria-labelledby="wall-title">
         <div className="wrap">
           <Title id="wall-title" text={`${PROJECT_COUNT} projects.`} em="One standard." className="h2" />
           <div className="mt-10">

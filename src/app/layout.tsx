@@ -11,9 +11,9 @@ import { MobileBookBar } from "@/components/MobileBookBar";
 import "./globals.css";
 
 const display = Bricolage_Grotesque({ subsets: ["latin"], variable: "--font-bricolage", display: "swap", weight: ["600", "700"] });
-const serif = Fraunces({ subsets: ["latin"], variable: "--font-fraunces", display: "swap", style: "italic", weight: "400" });
+const serif = Fraunces({ subsets: ["latin"], variable: "--font-fraunces", display: "swap", preload: false, style: "italic", weight: "400" });
 const sans = Geist({ subsets: ["latin"], variable: "--font-geist", display: "swap" });
-const mono = Geist_Mono({ subsets: ["latin"], variable: "--font-geist-mono", display: "swap", weight: ["400", "500"] });
+const mono = Geist_Mono({ subsets: ["latin"], variable: "--font-geist-mono", display: "swap", preload: false, weight: ["400", "500"] });
 
 export const viewport: Viewport = { themeColor: "#0e0d0d", width: "device-width", initialScale: 1 };
 
