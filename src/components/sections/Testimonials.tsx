@@ -7,6 +7,8 @@ import { Placeholder } from "@/components/ui/Placeholder";
 
 /** Real testimonials only. Until they're added in content/media.ts, marked placeholders render. */
 export function Testimonials({ copy, locale }: { copy: Dictionary["testimonials"]; locale: Locale }) {
+  // An empty wall of grey "TODO" cards costs more trust than no section at all.
+  if (testimonials.length === 0) return null;
   return (
     <section id="testimonios" className="relative bg-mist py-24 sm:py-32">
       <div className="container-x">

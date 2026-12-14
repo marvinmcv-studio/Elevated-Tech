@@ -1,5 +1,8 @@
 import type { Locale } from "@/lib/i18n";
 import type { Service } from "./services";
+import { projects } from "./portfolio";
+
+const N = projects.length;
 
 /**
  * Copy for the site's inner pages (services index, projects, case studies, about, contact,
@@ -50,6 +53,17 @@ export type PagesCopy = {
   schools: { meta: Meta };
   restaurants: { meta: Meta };
   breadcrumbHome: string;
+  /** Card beside every FAQ list: for questions the list doesn't answer. */
+  faqAside: { label: string; title: string; question: string; answer: string; askElias: string; whatsapp: string };
+  /** Narrated videos (videos/ → public/media/videos): the home promo and one explainer per service. */
+  videos: {
+    soundOn: string;
+    soundOff: string;
+    play: string;
+    pause: string;
+    promo: { eyebrow: string; title: string; body: string; label: string };
+    explainer: { eyebrow: string; title: string; body: string; label: string };
+  };
 };
 
 export const pages: Record<Locale, PagesCopy> = {
@@ -59,7 +73,7 @@ export const pages: Record<Locale, PagesCopy> = {
       workEyebrow: "Trabajo reciente",
       workTitle: "Proyectos reales, funcionando hoy.",
       workBody: "Cada caso es una web, app o sistema en vivo. Entra, mira cómo lo resolvimos y pruébalo tú mismo.",
-      workCta: "Ver los 17 proyectos",
+      workCta: `Ver los ${N} proyectos`,
       industriesEyebrow: "Soluciones por industria",
       industriesTitle: "Lo conocemos desde adentro.",
       industries: [
@@ -93,7 +107,7 @@ export const pages: Record<Locale, PagesCopy> = {
       meta: {
         title: "Proyectos y casos de éxito | Elevated Tech",
         description:
-          "17 proyectos en vivo: webs, apps y sistemas para colegios, restaurantes, marcas y personas en Bolivia. Mira el problema, la solución y pruébalos en vivo.",
+          `${N} proyectos en vivo: webs, apps y sistemas para colegios, restaurantes, marcas y personas en Bolivia. Mira el problema, la solución y pruébalos en vivo.`,
       },
     },
     caseStudy: {
@@ -159,6 +173,32 @@ export const pages: Record<Locale, PagesCopy> = {
       },
     },
     breadcrumbHome: "Inicio",
+    videos: {
+      soundOn: "Activar sonido",
+      soundOff: "Silenciar",
+      play: "Reproducir",
+      pause: "Pausar",
+      promo: {
+        eyebrow: "Elevated Tech en 15 segundos",
+        title: "Esto es lo que hacemos.",
+        body: "Webs, agentes de IA, automatización y sistemas a medida, hechos en Santa Cruz de la Sierra. Activa el sonido.",
+        label: "Video de presentación de Elevated Tech",
+      },
+      explainer: {
+        eyebrow: "Explicado en 30 segundos",
+        title: "Cómo funciona, de principio a fin.",
+        body: "Activa el sonido y te lo contamos paso a paso: el problema, lo que hacemos y el resultado.",
+        label: "Video explicativo del servicio",
+      },
+    },
+    faqAside: {
+      label: "¿Otra duda?",
+      title: "Si tu pregunta no está aquí, pregúntala.",
+      question: "¿Y si mi caso es distinto?",
+      answer: "Cuéntame tu negocio y te digo por dónde empezar. Si hace falta, te paso con el equipo.",
+      askElias: "Pregúntale a El-IAs",
+      whatsapp: "WhatsApp",
+    },
   },
   en: {
     home: {
@@ -166,7 +206,7 @@ export const pages: Record<Locale, PagesCopy> = {
       workEyebrow: "Recent work",
       workTitle: "Real projects, working today.",
       workBody: "Every case is a live website, app or system. Go in, see how we solved it and try it yourself.",
-      workCta: "See all 17 projects",
+      workCta: `See all ${N} projects`,
       industriesEyebrow: "Solutions by industry",
       industriesTitle: "We know it from the inside.",
       industries: [
@@ -200,7 +240,7 @@ export const pages: Record<Locale, PagesCopy> = {
       meta: {
         title: "Projects and case studies | Elevated Tech",
         description:
-          "17 live projects: websites, apps and systems for schools, restaurants, brands and people in Bolivia. See the problem, the solution and try them live.",
+          `${N} live projects: websites, apps and systems for schools, restaurants, brands and people in Bolivia. See the problem, the solution and try them live.`,
       },
     },
     caseStudy: {
@@ -266,6 +306,32 @@ export const pages: Record<Locale, PagesCopy> = {
       },
     },
     breadcrumbHome: "Home",
+    videos: {
+      soundOn: "Sound on",
+      soundOff: "Mute",
+      play: "Play",
+      pause: "Pause",
+      promo: {
+        eyebrow: "Elevated Tech in 15 seconds",
+        title: "This is what we do.",
+        body: "Websites, AI agents, automation and custom systems, made in Santa Cruz, Bolivia. Turn the sound on.",
+        label: "Elevated Tech promo video",
+      },
+      explainer: {
+        eyebrow: "Explained in 30 seconds",
+        title: "How it works, start to finish.",
+        body: "Turn the sound on and we'll walk you through it: the problem, what we do and the result.",
+        label: "Service explainer video",
+      },
+    },
+    faqAside: {
+      label: "Another question?",
+      title: "If your question isn't here, just ask.",
+      question: "What if my case is different?",
+      answer: "Tell me about your business and I'll tell you where to start. If needed, I'll pass you to the team.",
+      askElias: "Ask El-IAs",
+      whatsapp: "WhatsApp",
+    },
   },
 };
 
@@ -274,12 +340,12 @@ export const pages: Record<Locale, PagesCopy> = {
  * Order matters: the first ones are the strongest examples.
  */
 export const serviceCases: Record<Service["key"], string[]> = {
-  web: ["don-corte-fino", "haras-la-alhambra", "fogo-de-chao", "sccs-website", "acs-calvert", "helibol"],
-  ai: ["spc", "helibol", "haras-la-alhambra"],
-  automation: ["restobar-os", "spc", "don-corte-fino", "sccs-store"],
-  apps: ["firu-walk", "bloom", "fuerzaflow", "sccs-sis"],
-  systems: ["restobar-os", "sccs-sis", "sccs-student-os", "sccs-store"],
-  ux: ["sccs-student-os", "firu-walk", "restobar-os", "bloom"],
+  web: ["caudilla", "ugos-pizza", "iri-cookies", "sarumadi", "bencar", "don-corte-fino", "haras-la-alhambra", "fogo-de-chao", "sccs-website", "acs-calvert", "helibol"],
+  ai: ["tinto", "caudilla", "jardin-de-asia", "pollos-campeon", "bolivia-fitness", "chalet-la-suisse", "rosario-travel", "spc", "helibol", "haras-la-alhambra"],
+  automation: ["restobar-os", "ugos-pizza", "zapi-piza", "iri-cookies", "wistupiku", "spc", "don-corte-fino", "sccs-store"],
+  apps: ["firu-walk", "sccs-store", "bloom", "fuerzaflow", "sccs-sis"],
+  systems: ["restobar-os", "sccs-sis", "sccs-student-os", "macororo", "sccs-store"],
+  ux: ["macororo", "sccs-student-os", "firu-walk", "restobar-os", "bencar", "bloom"],
   content: ["fogo-de-chao", "fabrizio-19", "haras-la-alhambra", "fabrizio"],
   social: ["iker-torrico", "fabrizio-19", "fabrizio"],
 };

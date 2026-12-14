@@ -4,6 +4,9 @@ import type { Locale } from "@/lib/i18n";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { ArrowRight } from "@/components/ui/Icons";
 import { buttonClasses, cn } from "@/lib/ui";
+import { serviceCases } from "@/content/pages";
+import { projectByKey } from "@/content/portfolio";
+import { services } from "@/content/services";
 import { ServiceCards } from "./ServiceCards";
 
 export function Services({
@@ -18,6 +21,10 @@ export function Services({
   /** Show the section heading (off on the services page, which has its own page header). */
   heading?: boolean;
 }) {
+  // Proof for each card: the live projects that use this service (names only, computed on the server).
+  const proof = Object.fromEntries(
+    services.map((s) => [s.key, serviceCases[s.key].map((k) => projectByKey(k)?.name).filter((n): n is string => !!n)]),
+  );
   return (
     <section id="servicios" className="on-dark grain relative isolate overflow-hidden bg-night py-24 text-white sm:py-32">
       <div aria-hidden="true" className="absolute inset-0 -z-10 bg-grid-dark [mask-image:radial-gradient(ellipse_70%_50%_at_50%_0%,black,transparent)]" />
@@ -26,12 +33,9 @@ export function Services({
         {heading && (
           <div className="flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
             <SectionHeader eyebrow={copy.eyebrow} title={copy.title} body={copy.body} dark />
-            <p data-reveal className="shrink-0 font-mono text-xs uppercase tracking-[0.14em] text-white/40">
-              08 · {copy.eyebrow}
-            </p>
           </div>
         )}
-        <ServiceCards locale={locale} />
+        <ServiceCards locale={locale} proof={proof} />
         {cta && (
           <div data-reveal className="mt-12 flex justify-center">
             <Link href={cta.href} className={cn(buttonClasses("light", "lg"), "group/btn")}>

@@ -1,19 +1,13 @@
 import { cn } from "@/lib/ui";
 import { SplitText } from "./SplitText";
 
-export function Eyebrow({ children, dark = false }: { children: React.ReactNode; dark?: boolean }) {
-  return (
-    <p
-      data-reveal
-      className={cn(
-        "inline-flex items-center gap-2 font-mono text-xs font-medium uppercase tracking-[0.14em]",
-        dark ? "text-brand" : "text-brand-ink",
-      )}
-    >
-      <span aria-hidden="true" className={cn("h-px w-6", dark ? "bg-brand" : "bg-brand-ink")} />
-      {children}
-    </p>
-  );
+/**
+ * Kicker labels above headings were retired in the 2026-12 redesign: the heading carries the weight.
+ * Kept as a no-op so existing call sites and copy keys still compile.
+ */
+// eslint-disable-next-line @typescript-eslint/no-unused-vars
+export function Eyebrow(_props: { children: React.ReactNode; dark?: boolean }) {
+  return null;
 }
 
 export function SectionHeader({
@@ -40,7 +34,7 @@ export function SectionHeader({
         as={as}
         text={title}
         className={cn(
-          "mt-5 text-balance text-[clamp(2rem,4.6vw,3.6rem)] font-semibold leading-[1.02] tracking-[-0.035em]",
+          "text-balance text-[clamp(2.1rem,4.8vw,3.9rem)] font-bold leading-[0.98] tracking-[-0.04em]",
           dark ? "text-white" : "text-ink",
         )}
       />

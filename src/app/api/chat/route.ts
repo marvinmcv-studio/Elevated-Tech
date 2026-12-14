@@ -56,7 +56,13 @@ export async function POST(req: Request) {
   if (!process.env.ANTHROPIC_API_KEY) {
     return Response.json({ unavailable: true }, { status: 503 });
   }
-  const ip = req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "anon";
+  // Prefer the IP the platform sets itself (Cloudflare, Vercel): the first X-Forwarded-For entry is
+  // client-controlled, so a bot could rotate it to dodge the limit.
+  const ip =
+    req.headers.get("cf-connecting-ip") ||
+    req.headers.get("x-real-ip") ||
+    req.headers.get("x-forwarded-for")?.split(",").pop()?.trim() ||
+    "anon";
   if (limited(ip)) return Response.json({ error: "rate_limited" }, { status: 429 });
 
   let turns: ChatTurn[] | null = null;

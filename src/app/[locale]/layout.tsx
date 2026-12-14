@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Geist_Mono } from "next/font/google";
+import localFont from "next/font/local";
 import { notFound } from "next/navigation";
 import { getDictionary } from "@/content";
 import { isLocale, locales, type Locale } from "@/lib/i18n";
@@ -13,9 +14,24 @@ import { Header } from "@/components/sections/Header";
 import { Footer } from "@/components/sections/Footer";
 import { WhatsAppFloat } from "@/components/sections/WhatsAppFloat";
 import { Elias } from "@/components/elias/Elias";
+import { LeadMagnetPopup } from "@/features/lead-funnel/LeadMagnetPopup";
 import "../globals.css";
 
-const geist = Geist({ subsets: ["latin"], variable: "--font-geist", display: "swap" });
+// Display: Bricolage Grotesque (variable weight + optical size). Body: Instrument Sans. Both self-hosted (OFL).
+const display = localFont({
+  src: "../fonts/BricolageGrotesque.woff2",
+  variable: "--font-display",
+  weight: "200 800",
+  display: "swap",
+});
+const body = localFont({
+  src: [
+    { path: "../fonts/InstrumentSans.woff2", style: "normal", weight: "400 700" },
+    { path: "../fonts/InstrumentSans-Italic.woff2", style: "italic", weight: "400 700" },
+  ],
+  variable: "--font-body",
+  display: "swap",
+});
 const geistMono = Geist_Mono({ subsets: ["latin"], variable: "--font-geist-mono", display: "swap" });
 
 export function generateStaticParams() {
@@ -53,7 +69,7 @@ export default async function LocaleLayout({ children, params }: { children: Rea
   if (!isLocale(locale)) notFound();
   const t = getDictionary(locale);
   return (
-    <html lang={locale as Locale} className={`${geist.variable} ${geistMono.variable}`} suppressHydrationWarning>
+    <html lang={locale as Locale} className={`${display.variable} ${body.variable} ${geistMono.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: bootScript }} />
       </head>
@@ -68,6 +84,7 @@ export default async function LocaleLayout({ children, params }: { children: Rea
             <Footer locale={locale} copy={t.footer} nav={t.nav} />
             <WhatsAppFloat label={t.whatsappFloat} />
             <Elias locale={locale} />
+            <LeadMagnetPopup locale={locale} closeLabel={t.a11y.close} />
             <MotionRoot />
           </PreviewProvider>
         </LeadFormProvider>

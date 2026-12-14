@@ -44,7 +44,7 @@ export function ProjectCard({
       <article
         className="spotlight group relative flex h-full flex-col rounded-[1.75rem] border border-line bg-white p-2.5 transition-[box-shadow,transform] duration-500 ease-[var(--ease-out-expo)] hover:-translate-y-1 hover:shadow-[0_30px_80px_-30px_rgb(10_15_12/0.3)]"
       >
-        <div className="relative h-60 overflow-hidden rounded-[1.25rem] sm:h-64 lg:h-72">
+        <div className="relative h-64 overflow-hidden rounded-[1.25rem] sm:h-72 lg:h-80">
           <div className="size-full transition-transform duration-[900ms] ease-[var(--ease-out-expo)] group-hover:scale-[1.025]">
             <ProjectThumb
               project={project}
@@ -68,12 +68,12 @@ export function ProjectCard({
         </div>
 
         <div className="flex flex-1 flex-col px-3 pb-3 pt-5">
-          <div className="flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-[11px] uppercase tracking-wider text-muted">
+          <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[13px] font-medium text-muted">
             <span className="text-brand-ink">{categories[project.category][locale]}</span>
             <span aria-hidden="true">·</span>
             <span>{project.type[locale]}</span>
           </div>
-          <h3 className="mt-2.5 text-xl font-semibold tracking-tight text-ink">
+          <h3 className="mt-1.5 text-2xl font-bold tracking-tight text-ink">
             {/* the whole card is clickable through this link's ::after */}
             <Link href={`/${locale}/proyectos/${project.key}`} className="text-left after:absolute after:inset-0 after:rounded-[1.75rem] after:content-[''] focus-visible:outline-none focus-visible:after:outline focus-visible:after:outline-2 focus-visible:after:outline-brand-ink">
               {project.name}
@@ -81,11 +81,11 @@ export function ProjectCard({
           </h3>
           <dl className="mt-3 grid flex-1 gap-2 text-[14.5px] leading-relaxed">
             <div className="flex gap-2.5">
-              <dt className="mt-[3px] h-fit shrink-0 rounded-md bg-[#fff1ef] px-1.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-wider text-[#b42318]">{copy.problem}</dt>
+              <dt className="mt-[3px] h-fit shrink-0 rounded-md bg-[#fff1ef] px-1.5 py-0.5 text-[12px] font-bold text-[#b42318]">{copy.problem}</dt>
               <dd className="text-muted">{project.problem[locale]}</dd>
             </div>
             <div className="flex gap-2.5">
-              <dt className="mt-[3px] h-fit shrink-0 rounded-md bg-brand-50 px-1.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-wider text-brand-deep">{copy.solution}</dt>
+              <dt className="mt-[3px] h-fit shrink-0 rounded-md bg-brand-50 px-1.5 py-0.5 text-[12px] font-bold text-brand-deep">{copy.solution}</dt>
               <dd className="text-ink-soft">{project.solution[locale]}</dd>
             </div>
           </dl>
