@@ -57,7 +57,7 @@ const coreProjects: Project[] = [
   {
     key: "restobar-os",
     name: "RestoBar OS",
-    url: "https://restobar-os.vercel.app/",
+    url: "https://restobar-os.marvinmcv.workers.dev/",
     embed: true,
     category: "restaurants",
     type: { es: "Sistema POS · SaaS", en: "POS system · SaaS" },
@@ -87,7 +87,7 @@ const coreProjects: Project[] = [
   {
     key: "sccs-student-os",
     name: "SCCS Student OS",
-    url: "https://sccs-student-os.vercel.app/welcome",
+    url: "https://sccs-student-os.marvinmcv.workers.dev/welcome",
     embed: true,
     category: "schools",
     type: { es: "App web para colegios", en: "School web app" },
@@ -117,7 +117,7 @@ const coreProjects: Project[] = [
   {
     key: "helibol",
     name: "Helibol",
-    url: "https://helibol.vercel.app/es",
+    url: "https://helibol.marvinmcv.workers.dev/es",
     embed: true,
     category: "brands",
     type: { es: "Web corporativa", en: "Corporate website" },
@@ -147,7 +147,7 @@ const coreProjects: Project[] = [
   {
     key: "haras-la-alhambra",
     name: "Haras La Alhambra",
-    url: "https://haras-la-alhambra.vercel.app/",
+    url: "https://haras-la-alhambra.marvinmcv.workers.dev/",
     embed: true,
     category: "brands",
     type: { es: "Web de marca · Ecuestre", en: "Brand website · Equestrian" },
@@ -178,7 +178,7 @@ const coreProjects: Project[] = [
   {
     key: "don-corte-fino",
     name: "Don Corte Fino",
-    url: "https://new-don-corte-fino.vercel.app/en",
+    url: "https://new-don-corte-fino.marvinmcv.workers.dev/en",
     embed: true,
     category: "restaurants",
     type: { es: "E-commerce · Carnes premium", en: "E-commerce · Premium beef" },
@@ -208,7 +208,7 @@ const coreProjects: Project[] = [
   {
     key: "fogo-de-chao",
     name: "Fogo de Chão · Ventura Mall",
-    url: "https://fogo-de-chao-ventura-sur.vercel.app/es",
+    url: "https://fogo-de-chao-ventura-sur.marvinmcv.workers.dev/es",
     embed: true,
     category: "restaurants",
     type: { es: "Web de restaurante", en: "Restaurant website" },
@@ -238,7 +238,7 @@ const coreProjects: Project[] = [
   {
     key: "firu-walk",
     name: "FiruWalk",
-    url: "https://firu-walk.vercel.app/",
+    url: "https://firu-walk.marvinmcv.workers.dev/",
     embed: true,
     category: "apps",
     type: { es: "App de paseo de perros", en: "Dog-walking app" },
@@ -268,7 +268,7 @@ const coreProjects: Project[] = [
   {
     key: "sccs-website",
     name: "Santa Cruz Cooperative School",
-    url: "https://sccs-new.vercel.app/",
+    url: "https://sccs-new.marvinmcv.workers.dev/",
     embed: true,
     category: "schools",
     type: { es: "Web de colegio", en: "School website" },
@@ -298,7 +298,7 @@ const coreProjects: Project[] = [
   {
     key: "spc",
     name: "SPC Impresores",
-    url: "https://spc-3-0.vercel.app/",
+    url: "https://spc-3-0.marvinmcv.workers.dev/",
     embed: true,
     category: "brands",
     type: { es: "Web industrial + recepcionista IA", en: "Industrial website + AI receptionist" },
@@ -328,7 +328,7 @@ const coreProjects: Project[] = [
   {
     key: "acs-calvert",
     name: "ACS Calvert",
-    url: "https://acs-calvert.vercel.app/en",
+    url: "https://acs-calvert.marvinmcv.workers.dev/en",
     embed: true,
     category: "schools",
     type: { es: "Web de colegio", en: "School website" },
@@ -358,7 +358,7 @@ const coreProjects: Project[] = [
   {
     key: "sccs-sis",
     name: "SCCS SIS",
-    url: "https://sccs-sis.vercel.app/?source=pwa",
+    url: "https://sccs-sis.marvinmcv.workers.dev/?source=pwa",
     embed: false,
     category: "schools",
     type: { es: "Sistema académico (SIS) · PWA", en: "Student information system · PWA" },
@@ -388,7 +388,7 @@ const coreProjects: Project[] = [
   {
     key: "sccs-store",
     name: "SCCS Store",
-    url: "https://sccs-store-app.vercel.app/",
+    url: "https://sccs-store-app.marvinmcv.workers.dev/",
     embed: false,
     category: "schools",
     type: { es: "Tienda en línea", en: "Online store" },
@@ -418,7 +418,7 @@ const coreProjects: Project[] = [
   {
     key: "fuerzaflow",
     name: "FuerzaFlow",
-    url: "https://fuerzaflow.vercel.app/",
+    url: "https://fuerzaflow.marvinmcv.workers.dev/",
     embed: true,
     category: "apps",
     type: { es: "App de entrenamiento", en: "Fitness app" },
@@ -448,7 +448,7 @@ const coreProjects: Project[] = [
   {
     key: "bloom",
     name: "Bloom",
-    url: "https://bloom-habits-two.vercel.app/",
+    url: "https://bloom-habits-two.marvinmcv.workers.dev/",
     embed: true,
     category: "apps",
     type: { es: "App de hábitos (iOS · Android · web)", en: "Habit app (iOS · Android · web)" },
@@ -509,7 +509,7 @@ const coreProjects: Project[] = [
   {
     key: "fabrizio",
     name: "Fabrizio Saunero",
-    url: "https://fabrizios.vercel.app/",
+    url: "https://fabrizios.marvinmcv.workers.dev/",
     embed: true,
     category: "portfolios",
     type: { es: "Portafolio universitario", en: "College portfolio" },
@@ -540,7 +540,7 @@ const coreProjects: Project[] = [
   {
     key: "iker-torrico",
     name: "Iker Torrico",
-    url: "https://ikertorrico-portfolio.vercel.app/",
+    url: "https://ikertorrico-portfolio.marvinmcv.workers.dev/",
     embed: true,
     category: "portfolios",
     type: { es: "Portafolio universitario", en: "College portfolio" },

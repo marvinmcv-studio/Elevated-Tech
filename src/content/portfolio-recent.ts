@@ -9,7 +9,7 @@ export const recentProjects: Project[] = [
   {
     key: "caudilla",
     name: "Caudilla",
-    url: "https://caudilla-parrilla.vercel.app/",
+    url: "https://caudilla-parrilla.marvinmcv.workers.dev/",
     embed: true,
     category: "restaurants",
     type: { es: "Web + reservas + asistente IA", en: "Website + bookings + AI assistant" },
@@ -31,7 +31,7 @@ export const recentProjects: Project[] = [
   {
     key: "tinto",
     name: "TINTO · carnes & vinos",
-    url: "https://tinto-carnes-vinos.vercel.app/",
+    url: "https://tinto-carnes-vinos.marvinmcv.workers.dev/",
     embed: true,
     category: "restaurants",
     type: { es: "Web + reservas + sommelier IA", en: "Website + bookings + AI sommelier" },
@@ -53,7 +53,7 @@ export const recentProjects: Project[] = [
   {
     key: "jardin-de-asia",
     name: "Jardín de Asia",
-    url: "https://jardin-de-asia.vercel.app/",
+    url: "https://jardin-de-asia.marvinmcv.workers.dev/",
     embed: true,
     category: "restaurants",
     type: { es: "Web + reservas + concierge IA", en: "Website + bookings + AI concierge" },
@@ -75,7 +75,7 @@ export const recentProjects: Project[] = [
   {
     key: "chalet-la-suisse",
     name: "Chalet La Suisse",
-    url: "https://chalet-la-suisse.vercel.app/",
+    url: "https://chalet-la-suisse.marvinmcv.workers.dev/",
     embed: true,
     category: "restaurants",
     type: { es: "Web + reservas + asistente IA", en: "Website + bookings + AI assistant" },
@@ -97,7 +97,7 @@ export const recentProjects: Project[] = [
   {
     key: "ugos-pizza",
     name: "Ugo's Pizza",
-    url: "https://ugos-pizza-2.vercel.app/",
+    url: "https://ugos-pizza-2.marvinmcv.workers.dev/",
     embed: true,
     category: "restaurants",
     type: { es: "Web + pedidos por WhatsApp", en: "Website + WhatsApp ordering" },
@@ -119,7 +119,7 @@ export const recentProjects: Project[] = [
   {
     key: "pollos-campeon",
     name: "Pollos Campeón",
-    url: "https://pollos-campeon.vercel.app/",
+    url: "https://pollos-campeon.marvinmcv.workers.dev/",
     embed: true,
     category: "restaurants",
     type: { es: "Web + pedidos + asistente IA", en: "Website + ordering + AI assistant" },
@@ -141,7 +141,7 @@ export const recentProjects: Project[] = [
   {
     key: "zapi-piza",
     name: "Zapi Piza",
-    url: "https://zapi-piza.vercel.app/",
+    url: "https://zapi-piza.marvinmcv.workers.dev/",
     embed: true,
     category: "restaurants",
     type: { es: "Web + pedidos por WhatsApp", en: "Website + WhatsApp ordering" },
@@ -163,7 +163,7 @@ export const recentProjects: Project[] = [
   {
     key: "wistupiku",
     name: "Wistʼupiku",
-    url: "https://wistupiku.vercel.app/",
+    url: "https://wistupiku.marvinmcv.workers.dev/",
     embed: true,
     category: "restaurants",
     type: { es: "Web + pedidos + asistente IA", en: "Website + ordering + AI assistant" },
@@ -185,7 +185,7 @@ export const recentProjects: Project[] = [
   {
     key: "dyes-grill",
     name: "D'Yes Grill",
-    url: "https://dyes-grill.vercel.app/",
+    url: "https://dyes-grill.marvinmcv.workers.dev/",
     embed: true,
     category: "restaurants",
     type: { es: "Web + pedidos + asistente IA", en: "Website + ordering + AI assistant" },
@@ -207,7 +207,7 @@ export const recentProjects: Project[] = [
   {
     key: "ame-coffee",
     name: "AMÉ Specialty Coffee",
-    url: "https://ame-coffee-2.vercel.app/",
+    url: "https://ame-coffee-2.marvinmcv.workers.dev/",
     embed: true,
     category: "restaurants",
     type: { es: "Web para café y bar", en: "Café & bar website" },
@@ -229,7 +229,7 @@ export const recentProjects: Project[] = [
   {
     key: "iri-cookies",
     name: "IriCookies",
-    url: "https://iri-cookies.vercel.app/",
+    url: "https://iri-cookies.marvinmcv.workers.dev/",
     embed: true,
     category: "restaurants",
     type: { es: "Tienda online", en: "Online shop" },
@@ -251,7 +251,7 @@ export const recentProjects: Project[] = [
   {
     key: "bolivia-fitness",
     name: "Bolivia Fitness",
-    url: "https://bolivia-fitness.vercel.app/",
+    url: "https://bolivia-fitness.marvinmcv.workers.dev/",
     embed: true,
     category: "brands",
     type: { es: "E-commerce + coach IA", en: "E-commerce + AI coach" },
@@ -273,7 +273,7 @@ export const recentProjects: Project[] = [
   {
     key: "sarumadi",
     name: "Sarumadi SRL",
-    url: "https://sarumadi-srl.vercel.app/",
+    url: "https://sarumadi-srl.marvinmcv.workers.dev/",
     embed: true,
     category: "brands",
     type: { es: "E-commerce de ferretería", en: "Hardware e-commerce" },
@@ -295,7 +295,7 @@ export const recentProjects: Project[] = [
   {
     key: "bencar",
     name: "Bencar",
-    url: "https://bencar-store.vercel.app/",
+    url: "https://bencar-store.marvinmcv.workers.dev/",
     embed: true,
     category: "brands",
     type: { es: "Tienda de tecnología", en: "Tech store" },
@@ -317,7 +317,7 @@ export const recentProjects: Project[] = [
   {
     key: "ventura-mall",
     name: "Ventura Mall",
-    url: "https://ventura-mall.vercel.app/",
+    url: "https://ventura-mall.marvinmcv.workers.dev/",
     embed: true,
     category: "brands",
     type: { es: "Web corporativa", en: "Corporate website" },
@@ -339,7 +339,7 @@ export const recentProjects: Project[] = [
   {
     key: "macororo",
     name: "Macororó 16 | 17",
-    url: "https://macororo-16-17.vercel.app/",
+    url: "https://macororo-16-17.marvinmcv.workers.dev/",
     embed: true,
     category: "brands",
     type: { es: "Explorador inmobiliario 3D", en: "3D real estate explorer" },
@@ -361,7 +361,7 @@ export const recentProjects: Project[] = [
   {
     key: "haciendas-urucu",
     name: "Haciendas Urucú",
-    url: "https://haciendas-urucu.vercel.app/",
+    url: "https://haciendas-urucu.marvinmcv.workers.dev/",
     embed: true,
     category: "brands",
     type: { es: "Web corporativa ganadera", en: "Cattle ranch website" },
@@ -383,7 +383,7 @@ export const recentProjects: Project[] = [
   {
     key: "rosario-hotels",
     name: "Hoteles Rosario",
-    url: "https://rosario-hotels.vercel.app/",
+    url: "https://rosario-hotels.marvinmcv.workers.dev/",
     embed: true,
     category: "brands",
     type: { es: "Web hotelera, reserva directa", en: "Hotel website, direct booking" },
@@ -405,7 +405,7 @@ export const recentProjects: Project[] = [
   {
     key: "rosario-travel",
     name: "Rosario Travels",
-    url: "https://rosario-travel.vercel.app/",
+    url: "https://rosario-travel.marvinmcv.workers.dev/",
     embed: true,
     category: "brands",
     type: { es: "Web de agencia + IA de viajes", en: "Travel agency site + AI" },
