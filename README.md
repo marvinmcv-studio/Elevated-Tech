@@ -17,6 +17,8 @@ npm run typecheck && npm run lint
 
 Deploy: import the repo in Vercel and add the environment variables below. No other config is needed.
 
+The same app also deploys to Cloudflare Workers through [vinext](https://github.com/cloudflare/vinext): `npm run build:vinext` builds it, `npm run deploy:vinext` deploys it (live at https://elevated-tech.marvinmcv.workers.dev). Worker settings are in `cloudflare.config.ts`.
+
 ## Environment variables
 
 | Variable | What it does |

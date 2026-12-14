@@ -11,6 +11,19 @@
 - If a build fails, read the build logs, fix the problem, then push again.
 - Production URL: https://elevated-tech.vercel.app
 
+## Cloudflare (standing instruction from Marvin)
+
+**Never ask Marvin for a Cloudflare API token** and never call `request_credential` for
+`api.cloudflare.com`. Use the `cloudflare-deploy` skill (`.claude/skills/cloudflare-deploy/SKILL.md`):
+it mints a 30-minute deploy token through the authorized Cloudflare MCP connector, deploys, then revokes it.
+
+- The site also runs on Cloudflare Workers via vinext (`vite.config.ts`, `cloudflare.config.ts`),
+  alongside the Next.js build Vercel uses. Account `17f77489683dc7bd09fdb89cd6738412`, Worker `elevated-tech`.
+- Deploy: `CLOUDFLARE_API_TOKEN=<minted> CLOUDFLARE_ACCOUNT_ID=<account> npm run deploy:vinext`
+- URL: https://elevated-tech.marvinmcv.workers.dev
+- Check the Worker still builds before pushing: `npm run build:vinext`. It overwrites `.next/types/routes.d.ts`,
+  so run `npm run build` again before `npm run typecheck` (Vercel builds from a clean clone, so it is unaffected).
+
 ## Before pushing
 
 ```bash
