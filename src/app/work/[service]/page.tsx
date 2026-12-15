@@ -9,6 +9,7 @@ import { CtaBand } from "@/components/CtaBand";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { JsonLd, breadcrumbJsonLd, serviceJsonLd } from "@/lib/seo";
 
+export const dynamicParams = false;
 export const generateStaticParams = () => CATEGORIES.map((c) => ({ service: c.id }));
 
 type Props = { params: Promise<{ service: string }> };
